@@ -1,0 +1,73 @@
+=== Tic-Tac-Toe vs AI ===
+You are X and go first. The AI is O.
+
+  1 | 2 | 3
+  ---------
+  4 | 5 | 6
+  ---------
+  7 | 8 | 9
+
+Your move (1-9): 
+  X | 2 | 3
+  ---------
+  4 | 5 | 6
+  ---------
+  7 | 8 | 9
+
+AI is thinking...
+
+  X | 2 | 3
+  ---------
+  4 | O | 6
+  ---------
+  7 | 8 | 9
+
+Your move (1-9): 
+  X | X | 3
+  ---------
+  4 | O | 6
+  ---------
+  7 | 8 | 9
+
+AI is thinking...
+
+  X | X | O
+  ---------
+  4 | O | 6
+  ---------
+  7 | 8 | 9
+
+Your move (1-9): That cell is already taken. Choose an empty cell.
+Your move (1-9): That cell is already taken. Choose an empty cell.
+Your move (1-9): 
+  X | X | O
+  ---------
+  4 | O | 6
+  ---------
+  X | 8 | 9
+
+AI is thinking...
+
+  X | X | O
+  ---------
+  O | O | 6
+  ---------
+  X | 8 | 9
+
+Your move (1-9): That cell is already taken. Choose an empty cell.
+Your move (1-9): 
+  X | X | O
+  ---------
+  O | O | 6
+  ---------
+  X | 8 | X
+
+AI is thinking...
+
+  X | X | O
+  ---------
+  O | O | O
+  ---------
+  X | 8 | X
+
+The AI wins. Better luck next time.

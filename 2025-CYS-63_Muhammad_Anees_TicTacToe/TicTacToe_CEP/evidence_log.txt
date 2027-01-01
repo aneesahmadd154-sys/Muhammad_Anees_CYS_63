@@ -1,0 +1,68 @@
+============================================================
+TEST CASE 1: Empty board at the start
+============================================================
+    1 | 2 | 3
+    ---------
+    4 | 5 | 6
+    ---------
+    7 | 8 | 9
+Legal moves: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+Winner: None | Draw: False
+RESULT: PASS (all 9 cells empty)
+
+============================================================
+TEST CASE 2: Player selects an occupied cell
+============================================================
+    1 | 2 | 3
+    ---------
+    4 | X | 6
+    ---------
+    7 | 8 | 9
+Human tries cell 5 (already taken by X)...
+Move rejected: Cell is already occupied
+RESULT: PASS
+
+============================================================
+TEST CASE 3: A player completes three in a row
+============================================================
+    X | X | X
+    ---------
+    4 | 5 | 6
+    ---------
+    7 | 8 | 9
+Winner: X
+RESULT: PASS (X wins, game ends)
+
+============================================================
+TEST CASE 4: All cells filled without a winner (draw)
+============================================================
+    X | O | X
+    ---------
+    X | O | O
+    ---------
+    O | X | X
+Winner: None | Draw: True
+RESULT: PASS (draw announced)
+
+============================================================
+TEST CASE 5: AI has an immediate winning move
+============================================================
+    O | O | 3
+    ---------
+    X | X | 6
+    ---------
+    X | 8 | 9
+AI chooses cell: 3
+RESULT: PASS (AI takes the win) 
+
+============================================================
+TEST CASE 6: Opponent has an immediate winning threat (AI blocks)
+============================================================
+    X | X | 3
+    ---------
+    4 | O | 6
+    ---------
+    7 | 8 | 9
+AI chooses cell: 3
+RESULT: PASS (AI blocks at cell 3) 
+

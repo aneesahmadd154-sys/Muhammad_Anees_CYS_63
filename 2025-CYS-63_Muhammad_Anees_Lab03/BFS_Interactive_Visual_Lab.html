@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BFS Interactive Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:linear-gradient(135deg,#172554,#2563eb);color:#fff;text-align:center;padding:32px 7%}
+header h1{margin:0;font-size:42px}header p{font-size:19px}.wrap{max-width:1100px;margin:auto;padding:25px}
+.card{background:#fff;border-radius:18px;padding:25px;margin:20px 0;box-shadow:0 8px 25px #0001}
+h2{color:#1d4ed8}.code,.queue{background:#101827;color:#dbeafe;padding:18px;border-radius:12px;font-family:Consolas,monospace;line-height:1.6;overflow:auto}
+.queue{text-align:center;font-size:19px}.graph{display:flex;flex-direction:column;align-items:center;gap:18px;margin:20px}
+.level{display:flex;gap:55px;justify-content:center}.node{width:62px;height:62px;border-radius:50%;background:#e5e7eb;border:4px solid #64748b;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:22px;transition:.3s}
+.node.active{background:#fbbf24;border-color:#d97706;transform:scale(1.18)}.node.done{background:#86efac;border-color:#16a34a}.arrow{font-size:28px;color:#64748b}
+.flow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center}.box{padding:13px 17px;border-radius:11px;background:#eff6ff;border:2px solid #60a5fa;font-weight:bold}
+button{border:0;background:#2563eb;color:white;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px}button.secondary{background:#64748b}
+#status{text-align:center;font-size:20px;font-weight:bold;margin:15px}
+table{width:100%;border-collapse:collapse}th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}th{background:#eff6ff}.tip{background:#ecfdf5;border-left:6px solid #10b981;padding:15px;border-radius:8px}
+</style>
+</head>
+<body>
+<header><h1>🔎 BFS — Breadth-First Search</h1><p>Learn BFS by seeing the graph, queue and visited nodes step by step.</p></header>
+<div class="wrap">
+
+<div class="card">
+<h2>1. What is BFS?</h2>
+<p><b>BFS visits nodes level by level.</b></p>
+<div class="graph">
+<div class="level"><div class="node">A</div></div><div class="arrow">↓</div>
+<div class="level"><div class="node">B</div><div class="node">C</div></div><div class="arrow">↓</div>
+<div class="level"><div class="node">D</div><div class="node">E</div><div class="node">F</div><div class="node">G</div></div>
+</div>
+<p style="text-align:center">A → B,C → D,E,F,G</p>
+</div>
+
+<div class="card">
+<h2>2. Your Python Graph</h2>
+<div class="code">graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F', 'G'],
+    'D': [], 'E': [], 'F': [], 'G': []
+}</div>
+<p><b>Simple meaning:</b> A is connected to B and C. B is connected to D and E.</p>
+</div>
+
+<div class="card">
+<h2>3. The Most Important Idea: QUEUE</h2>
+<p>BFS uses a queue. A queue follows <b>First In → First Out</b>.</p>
+<div class="flow"><div class="box">First In</div> → <div class="box">QUEUE</div> → <div class="box">First Out</div></div>
+<p>When we call <b>BFS('A')</b>:</p>
+<div class="queue">queue = [ A ]</div>
+<p>A is the first node waiting to be visited.</p>
+</div>
+
+<div class="card">
+<h2>4. Watch BFS Work</h2>
+<p>🟡 Yellow = currently visiting &nbsp;&nbsp; 🟢 Green = already visited</p>
+<div id="status">Ready — Start from A</div>
+<div class="graph">
+<div class="level"><div class="node" id="A">A</div></div><div class="arrow">↓</div>
+<div class="level"><div class="node" id="B">B</div><div class="node" id="C">C</div></div><div class="arrow">↓</div>
+<div class="level"><div class="node" id="D">D</div><div class="node" id="E">E</div><div class="node" id="F">F</div><div class="node" id="G">G</div></div>
+</div>
+<div class="queue" id="queue">Queue: [ A ]</div><br>
+<button onclick="startBFS()">▶ Start BFS</button><button class="secondary" onclick="resetBFS()">↻ Reset</button>
+</div>
+
+<div class="card">
+<h2>5. Line-by-Line Meaning</h2>
+<table>
+<tr><th>Code</th><th>Easy Meaning</th></tr>
+<tr><td>visited = []</td><td>Keep a record of visited nodes.</td></tr>
+<tr><td>queue = [start]</td><td>Put the starting node in the queue.</td></tr>
+<tr><td>while queue:</td><td>Repeat while something is waiting.</td></tr>
+<tr><td>queue.pop(0)</td><td>Take the first waiting node.</td></tr>
+<tr><td>visited.append(node)</td><td>Mark the node as visited.</td></tr>
+<tr><td>for neighbor in graph[node]</td><td>Find connected neighbors.</td></tr>
+<tr><td>queue.append(neighbor)</td><td>Put neighbors at the back of the queue.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>6. Manual Walkthrough</h2>
+<div class="code">Start: A
+
+Queue = [A]
+Visit A → add B,C
+Queue = [B,C]
+
+Visit B → add D,E
+Queue = [C,D,E]
+
+Visit C → add F,G
+Queue = [D,E,F,G]
+
+Visit D
+Visit E
+Visit F
+Visit G
+
+Final BFS:
+A B C D E F G</div>
+</div>
+
+<div class="card">
+<h2>7. Complete Flow</h2>
+<div class="flow"><div class="box">Start A</div>→<div class="box">Queue</div>→<div class="box">Take First</div>→<div class="box">Visit</div>→<div class="box">Add Neighbors</div>→<div class="box">Repeat</div></div>
+<div class="tip"><b>Remember:</b> BFS = Level by Level + Queue (First In, First Out)</div>
+</div>
+
+<div class="card">
+<h2>8. Complete Python Code</h2>
+<div class="code"># BFS = Breadth-First Search
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F', 'G'],
+    'D': [], 'E': [], 'F': [], 'G': []
+}
+
+def BFS(start):
+    visited = []
+    queue = [start]
+
+    while queue:
+        node = queue.pop(0)
+
+        if node not in visited:
+            print(node, end=" ")
+            visited.append(node)
+
+            for neighbor in graph[node]:
+                if neighbor not in visited:
+                    queue.append(neighbor)
+
+print("BFS Traversal:")
+BFS('A')</div>
+</div>
+</div>
+
+<script>
+const order=["A","B","C","D","E","F","G"];
+const queues=["[ A ]","[ B, C ]","[ C, D, E ]","[ D, E, F, G ]","[ E, F, G ]","[ F, G ]","[ G ]"];
+let timer;
+function resetBFS(){
+ clearInterval(timer);
+ document.querySelectorAll(".node").forEach(n=>n.classList.remove("active","done"));
+ document.getElementById("status").innerText="Ready — Start from A";
+ document.getElementById("queue").innerText="Queue: [ A ]";
+}
+function startBFS(){
+ resetBFS(); let i=0;
+ timer=setInterval(()=>{
+   if(i>0){document.getElementById(order[i-1]).classList.remove("active");document.getElementById(order[i-1]).classList.add("done");}
+   if(i<order.length){
+     document.getElementById(order[i]).classList.add("active");
+     document.getElementById("status").innerText="Visiting node: "+order[i];
+     document.getElementById("queue").innerText="Queue: "+queues[i];
+     i++;
+   }else{
+     document.getElementById("queue").innerText="Queue: [ ]";
+     document.getElementById("status").innerText="✅ BFS Complete — A B C D E F G";
+     clearInterval(timer);
+   }
+ },900);
+}
+</script>
+</body>
+</html>
